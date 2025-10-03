@@ -1,0 +1,895 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2project>
+    <name>Santas Reckoning</name>
+    <description>Santa has decided there can be only one child.</description>
+    <version>1.0</version>
+    <author>Firebelly Studios</author>
+    <author-email>firebelly@gmail.com</author-email>
+    <author-website>http://firebelly-studios.com</author-website>
+    <app-id>com.firebelly.LD28</app-id>
+    <unique-id>3om4fqck6p5en</unique-id>
+    <saved-with-version>15300</saved-with-version>
+    <used-plugins>
+        <plugin author="Scirra" id="Audio" version="1">Audio</plugin>
+        <plugin author="Scirra" id="Keyboard" version="1">Keyboard</plugin>
+        <plugin author="Scirra" id="Function" version="1">Function</plugin>
+        <plugin author="Scirra" id="Dictionary" version="1">Dictionary</plugin>
+        <plugin author="Scirra" id="Browser" version="1">Browser</plugin>
+        <plugin author="Scirra" id="Sprite" version="1">Sprite</plugin>
+        <plugin author="Scirra" id="Spritefont2" version="1">Sprite font</plugin>
+        <plugin author="Scirra" id="TiledBg" version="1">Tiled Background</plugin>
+        <plugin author="Rex.Rainbow" id="Rex_Pause" version="1">Pause</plugin>
+        <plugin author="Scirra" id="Mouse" version="1">Mouse</plugin>
+        <plugin author="Zack0Wack0/Scirra" id="WebStorage" version="1">WebStorage</plugin>
+        <plugin author="Scirra" id="Touch" version="1">Touch</plugin>
+        <plugin author="Scirra" id="gamepad" version="1">Gamepad</plugin>
+    </used-plugins>
+    <used-behaviors>
+        <behavior author="Scirra" id="Bullet" version="1">Bullet</behavior>
+        <behavior author="Scirra" id="Fade" version="1">Fade</behavior>
+        <behavior author="Scirra" id="EightDir" version="1">8 Direction</behavior>
+        <behavior author="Scirra" id="Flash" version="1">Flash</behavior>
+        <behavior author="Scirra" id="Sin" version="1">Sine</behavior>
+        <behavior author="Scirra" id="Pin" version="1">Pin</behavior>
+        <behavior author="Scirra" id="Rotate" version="1">Rotate</behavior>
+        <behavior author="Scirra" id="bound" version="1">Bound to layout</behavior>
+        <behavior author="Scirra" id="destroy" version="1">Destroy outside layout</behavior>
+        <behavior author="Scirra" id="scrollto" version="1">Scroll To</behavior>
+    </used-behaviors>
+    <used-effects>
+        <effect author="Scirra" id="glowvertical">Glow Vertical</effect>
+        <effect author="Scirra" id="glowhorizontal">Glow Horizontal</effect>
+    </used-effects>
+    <configurations>
+        <configuration exporter-descname="HTML5" exporter-id="html5" name="HTML5" />
+    </configurations>
+    <window-size>
+        <width>640</width>
+        <height>480</height>
+    </window-size>
+    <pixel-rounding>0</pixel-rounding>
+    <first-layout>StartScreen</first-layout>
+    <use-loader-layout>0</use-loader-layout>
+    <configuration-settings>
+        <prop name="Clear background">Yes</prop>
+        <prop name="Enable WebGL">On</prop>
+        <prop name="Fullscreen in browser">Letterbox integer scale</prop>
+        <prop name="Hide address bar">No</prop>
+        <prop name="Loader style">Progress bar &amp; logo</prop>
+        <prop name="Preview browser">(default)</prop>
+        <prop name="Sampling">Point</prop>
+        <prop name="Use iOS retina display">Yes</prop>
+    </configuration-settings>
+    <object-folder expanded="1">
+        <object-folder expanded="0" name="Barriers">
+            <object-type name="Wall" sid="8902451328937927">
+                <plugin id="Sprite" />
+                <animation-folder expanded="1">
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="5863634170129402" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+        </object-folder>
+        <object-folder expanded="0" name="Fonts">
+            <object-type name="HappyIndex" sid="1332775490942314">
+                <plugin id="Spritefont2" />
+                <texture />
+            </object-type>
+            <object-type name="KillPoints" sid="5699900897127384">
+                <plugin id="Spritefont2" />
+                <behaviors>
+                    <behavior-type name="Fade" sid="2840534923545359">
+                        <behavior id="Fade" />
+                    </behavior-type>
+                </behaviors>
+                <texture />
+            </object-type>
+            <object-type name="PickUptext" sid="3985053501183239">
+                <plugin id="Spritefont2" />
+                <behaviors>
+                    <behavior-type name="Pin" sid="2462575047326834">
+                        <behavior id="Pin" />
+                    </behavior-type>
+                </behaviors>
+                <texture />
+            </object-type>
+            <object-type name="NaughtyLeft" sid="3137356104196983">
+                <plugin id="Spritefont2" />
+                <texture />
+            </object-type>
+            <object-type name="PASUED" sid="3665741834972193">
+                <plugin id="Spritefont2" />
+                <texture />
+            </object-type>
+            <object-type name="TitleFonts" sid="2817494559515027">
+                <plugin id="Spritefont2" />
+                <texture />
+            </object-type>
+        </object-folder>
+        <object-type name="Keyboard" sid="4787195834710922">
+            <plugin id="Keyboard" />
+        </object-type>
+        <object-type name="Gamepad" sid="9759805953199822">
+            <plugin id="gamepad" />
+        </object-type>
+        <object-type name="Touch" sid="7320566297413672">
+            <plugin id="Touch" />
+        </object-type>
+        <object-type name="Audio" sid="894081990155546">
+            <plugin id="Audio" />
+        </object-type>
+        <object-type name="Browser" sid="4285567871435145">
+            <plugin id="Browser" />
+        </object-type>
+        <object-type name="WebStorage" sid="9816425187912759">
+            <plugin id="WebStorage" />
+        </object-type>
+        <object-type name="SANTA" sid="2769505861037964">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="TotalHappy" sid="4497160247010085" type="number" />
+                <instance-variable name="KidsLeft" sid="1230855428520067" type="number" />
+                <instance-variable name="RoF" sid="3074602179174805" type="number" />
+                <instance-variable name="HitCount" sid="6759726668351469" type="number" />
+                <instance-variable name="PowerUps" sid="6273607908358683" type="number" />
+                <instance-variable name="NextLevel" sid="1595409499132998" type="boolean" />
+            </instance-variables>
+            <behaviors>
+                <behavior-type name="8Direction" sid="2345163629923136">
+                    <behavior id="EightDir" />
+                </behavior-type>
+                <behavior-type name="ScrollTo" sid="8978239225084953">
+                    <behavior id="scrollto" />
+                </behavior-type>
+                <behavior-type name="BoundToLayout" sid="1272691669724282">
+                    <behavior id="bound" />
+                </behavior-type>
+                <behavior-type name="Flash" sid="384627614776872">
+                    <behavior id="Flash" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder expanded="1">
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="8055017117697605" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0" y="0" />
+                            <point x="0.5" y="0" />
+                            <point x="0.75" y="0.25" />
+                            <point x="0.875" y="0.5" />
+                            <point x="0.75" y="0.75" />
+                            <point x="0.5" y="0.875" />
+                            <point x="0.125" y="0.875" />
+                            <point x="0" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+                <animation framecount="7" loop="1" name="Walking" pingpong="0" repeatcount="1" repeatto="0" sid="4241760943590443" speed="15">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0" y="0" />
+                            <point x="0.5" y="0" />
+                            <point x="0.75" y="0.25" />
+                            <point x="0.875" y="0.5" />
+                            <point x="0.75" y="0.75" />
+                            <point x="0.5" y="0.875" />
+                            <point x="0.125" y="0.875" />
+                            <point x="0" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Target" sid="52174192164894">
+            <plugin id="Sprite" />
+            <animation-folder expanded="1">
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="2391793430116771" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.2" y="0.193548" />
+                            <point x="0.5" y="0.0645161" />
+                            <point x="0.8" y="0.193548" />
+                            <point x="0.966667" y="0.5" />
+                            <point x="0.833333" y="0.83871" />
+                            <point x="0.5" y="0.967742" />
+                            <point x="0.166667" y="0.83871" />
+                            <point x="0.0333333" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Mouse" sid="9288245194000508">
+            <plugin id="Mouse" />
+        </object-type>
+        <object-type name="Bullet" sid="8207825815590556">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="DestroyOutsideLayout" sid="7363578431064048">
+                    <behavior id="destroy" />
+                </behavior-type>
+                <behavior-type name="Bullet" sid="9316505787216491">
+                    <behavior id="Bullet" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder expanded="1">
+                <animation framecount="5" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="1196527626369879" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.1875" y="0.1875" />
+                            <point x="0.5" y="0.09375" />
+                            <point x="0.84375" y="0.5" />
+                            <point x="0.84375" y="0.84375" />
+                            <point x="0.5" y="1" />
+                            <point x="0.09375" y="0.90625" />
+                            <point x="0.09375" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="TiledGround" sid="260250416385426">
+            <plugin id="TiledBg" />
+            <texture />
+        </object-type>
+        <object-type name="Kid" sid="4682635959287948">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="Points" sid="8486501375814464" type="number" />
+                <instance-variable name="HitsTaken" sid="19520101178853" type="number" />
+            </instance-variables>
+            <behaviors>
+                <behavior-type name="Bullet" sid="7330271468354354">
+                    <behavior id="Bullet" />
+                </behavior-type>
+                <behavior-type name="DestroyOutsideLayout" sid="9434996317759069">
+                    <behavior id="destroy" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder expanded="1">
+                <animation framecount="7" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="103610843413127" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.128906" y="0.128906" />
+                            <point x="0.748047" y="0.126953" />
+                            <point x="0.748047" y="0.882813" />
+                            <point x="0.123047" y="0.880859" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.128906" y="0.128906" />
+                            <point x="0.748047" y="0.126953" />
+                            <point x="0.748047" y="0.882813" />
+                            <point x="0.123047" y="0.880859" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.128906" y="0.128906" />
+                            <point x="0.748047" y="0.126953" />
+                            <point x="0.748047" y="0.882813" />
+                            <point x="0.123047" y="0.880859" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.128906" y="0.128906" />
+                            <point x="0.748047" y="0.126953" />
+                            <point x="0.748047" y="0.882813" />
+                            <point x="0.123047" y="0.880859" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.128906" y="0.128906" />
+                            <point x="0.748047" y="0.126953" />
+                            <point x="0.748047" y="0.882813" />
+                            <point x="0.123047" y="0.880859" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.128906" y="0.128906" />
+                            <point x="0.748047" y="0.126953" />
+                            <point x="0.748047" y="0.882813" />
+                            <point x="0.123047" y="0.880859" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.128906" y="0.128906" />
+                            <point x="0.748047" y="0.126953" />
+                            <point x="0.748047" y="0.882813" />
+                            <point x="0.123047" y="0.880859" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Snow" sid="1880227378613678">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Fade" sid="1531920595065487">
+                    <behavior id="Fade" />
+                </behavior-type>
+                <behavior-type name="Sine" sid="2729863758253278">
+                    <behavior id="Sin" />
+                </behavior-type>
+                <behavior-type name="Rotate" sid="2896443313062943">
+                    <behavior id="Rotate" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder expanded="1">
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="2656673922404363" speed="5">
+                    <frame duration="1" hotspotX="0.666667" hotspotY="0.666667" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Pop" sid="8530639098683227">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Fade" sid="4198096828525639">
+                    <behavior id="Fade" />
+                </behavior-type>
+                <behavior-type name="DestroyOutsideLayout" sid="3262808362773608">
+                    <behavior id="destroy" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder expanded="1">
+                <animation framecount="5" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="360892431734627" speed="15">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="ExplodableThing" sid="4207645820076064">
+            <plugin id="Sprite" />
+            <animation-folder expanded="1">
+                <animation framecount="4" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="2529474767916743" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Drops" sid="7741765645145981">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="Bonus" sid="6862675323133795" type="number" />
+            </instance-variables>
+            <behaviors>
+                <behavior-type name="Bullet" sid="2301952248350947">
+                    <behavior id="Bullet" />
+                </behavior-type>
+                <behavior-type name="Fade" sid="7256393778264855">
+                    <behavior id="Fade" />
+                </behavior-type>
+                <behavior-type name="DestroyOutsideLayout" sid="39848557394438">
+                    <behavior id="destroy" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder expanded="1">
+                <animation framecount="2" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="3106091586719921" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="SANTAFade" sid="6290898750769653">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Fade" sid="3217086498987895">
+                    <behavior id="Fade" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder expanded="1">
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="8689428258840545" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0" y="0" />
+                            <point x="0.5" y="0" />
+                            <point x="0.75" y="0.25" />
+                            <point x="0.875" y="0.5" />
+                            <point x="0.75" y="0.75" />
+                            <point x="0.5" y="0.875" />
+                            <point x="0.125" y="0.875" />
+                            <point x="0" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+                <animation framecount="7" loop="1" name="Walking" pingpong="0" repeatcount="1" repeatto="0" sid="9208379089435875" speed="15">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0" y="0" />
+                            <point x="0.5" y="0" />
+                            <point x="0.75" y="0.25" />
+                            <point x="0.875" y="0.5" />
+                            <point x="0.75" y="0.75" />
+                            <point x="0.5" y="0.875" />
+                            <point x="0.125" y="0.875" />
+                            <point x="0" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="RoboSanta" sid="2496608762086812">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="Active" sid="194491011276298" type="boolean" />
+                <instance-variable name="TargetX" sid="3464785482477459" type="number" />
+                <instance-variable name="TargetY" sid="9396088213004637" type="number" />
+                <instance-variable name="SpawnX" sid="9949730689634402" type="number" />
+                <instance-variable name="SpawnY" sid="92328435526149" type="number" />
+            </instance-variables>
+            <behaviors>
+                <behavior-type name="DestroyOutsideLayout" sid="1877826043214882">
+                    <behavior id="destroy" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder expanded="1">
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="9593404879997047" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.125" y="0.125" />
+                            <point x="0.5" y="0" />
+                            <point x="0.8125" y="0.1875" />
+                            <point x="0.875" y="0.5" />
+                            <point x="0.75" y="0.75" />
+                            <point x="0.5" y="0.875" />
+                            <point x="0.125" y="0.875" />
+                            <point x="0" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="blood" sid="5298277181178836">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Fade" sid="4536652944844404">
+                    <behavior id="Fade" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder expanded="1">
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="8655422921804437" speed="5">
+                    <frame duration="1" hotspotX="0.461538" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.230769" y="0.285714" />
+                            <point x="0.461538" y="0.0714286" />
+                            <point x="0.846154" y="0.142857" />
+                            <point x="0.846154" y="0.857143" />
+                            <point x="0.461538" y="0.857143" />
+                            <point x="0.153846" y="0.785714" />
+                            <point x="0.0769231" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="BulletFade" sid="8280345709986525">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="DestroyOutsideLayout" sid="491939027958272">
+                    <behavior id="destroy" />
+                </behavior-type>
+                <behavior-type name="Fade" sid="3330599116491019">
+                    <behavior id="Fade" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder expanded="1">
+                <animation framecount="5" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="590841226702181" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.1875" y="0.1875" />
+                            <point x="0.5" y="0.09375" />
+                            <point x="0.84375" y="0.5" />
+                            <point x="0.84375" y="0.84375" />
+                            <point x="0.5" y="1" />
+                            <point x="0.09375" y="0.90625" />
+                            <point x="0.09375" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="RoboSantaMissiles" sid="370709288919296">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Bullet" sid="4249436982886972">
+                    <behavior id="Bullet" />
+                </behavior-type>
+                <behavior-type name="DestroyOutsideLayout" sid="7282419554678667">
+                    <behavior id="destroy" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder expanded="1">
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="8084586759503115" speed="5">
+                    <frame duration="1" hotspotX="0" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.0078125" y="0.9375" />
+                            <point x="0.0078125" y="0.0625" />
+                            <point x="0.5" y="0.0625" />
+                            <point x="0.976563" y="0.1875" />
+                            <point x="1" y="0.5" />
+                            <point x="0.976563" y="0.8125" />
+                            <point x="0.5" y="0.9375" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Coal" sid="7398976240656738">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Bullet" sid="9806357515173756">
+                    <behavior id="Bullet" />
+                </behavior-type>
+                <behavior-type name="DestroyOutsideLayout" sid="4066270518061766">
+                    <behavior id="destroy" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder expanded="1">
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="6934066508715859" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.470588">
+                        <collision-poly>
+                            <point x="0.1875" y="0.176471" />
+                            <point x="0.5" y="0.0588235" />
+                            <point x="0.6875" y="0.294118" />
+                            <point x="0.875" y="0.470588" />
+                            <point x="0.9375" y="0.882353" />
+                            <point x="0.5" y="0.941176" />
+                            <point x="0.1875" y="0.764706" />
+                            <point x="0.0625" y="0.470588" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="HUDBars" sid="624608693126635">
+            <plugin id="Sprite" />
+            <animation-folder expanded="1">
+                <animation framecount="3" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="6628390291361497" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.08125" y="0.270833" />
+                            <point x="0.5" y="0.0416667" />
+                            <point x="0.96875" y="0.104167" />
+                            <point x="0.9875" y="0.5" />
+                            <point x="0.96875" y="0.895833" />
+                            <point x="0.5" y="0.958333" />
+                            <point x="0.21875" y="0.270833" />
+                            <point x="0.03125" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.96875" y="0.5" />
+                            <point x="0.78125" y="0.270833" />
+                            <point x="0.5" y="0.958333" />
+                            <point x="0.03125" y="0.895833" />
+                            <point x="0.0125" y="0.5" />
+                            <point x="0.03125" y="0.104167" />
+                            <point x="0.5" y="0.0416667" />
+                            <point x="0.91875" y="0.270833" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="1" y="1" />
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                            <point x="1" y="0" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="PowerUp" sid="9296986062350303">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="Name" sid="293744004972508" type="string" />
+            </instance-variables>
+            <behaviors>
+                <behavior-type name="DestroyOutsideLayout" sid="6541271593205032">
+                    <behavior id="destroy" />
+                </behavior-type>
+                <behavior-type name="Sine" sid="851923888285797">
+                    <behavior id="Sin" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder expanded="1">
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="5736061604790215" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.1875" y="0.1875" />
+                            <point x="0.5" y="0.0625" />
+                            <point x="0.770833" y="0.229167" />
+                            <point x="0.916667" y="0.5" />
+                            <point x="0.916667" y="0.916667" />
+                            <point x="0.5" y="1" />
+                            <point x="0.0833333" y="0.916667" />
+                            <point x="0.0833333" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="ItemPickUp" sid="6342756583926579">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="TargetX" sid="7773031431712884" type="number" />
+            </instance-variables>
+            <animation-folder expanded="1">
+                <animation framecount="3" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="6361432944171194" speed="0">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.08125" y="0.270833" />
+                            <point x="0.5" y="0.0416667" />
+                            <point x="0.96875" y="0.104167" />
+                            <point x="0.9875" y="0.5" />
+                            <point x="0.96875" y="0.895833" />
+                            <point x="0.5" y="0.958333" />
+                            <point x="0.21875" y="0.270833" />
+                            <point x="0.03125" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.96875" y="0.5" />
+                            <point x="0.78125" y="0.270833" />
+                            <point x="0.5" y="0.958333" />
+                            <point x="0.03125" y="0.895833" />
+                            <point x="0.0125" y="0.5" />
+                            <point x="0.03125" y="0.104167" />
+                            <point x="0.5" y="0.0416667" />
+                            <point x="0.91875" y="0.270833" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="1" y="1" />
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                            <point x="1" y="0" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Function" sid="3894386130004151">
+            <plugin id="Function" />
+        </object-type>
+        <object-type name="Title" sid="4027619364460684">
+            <plugin id="Sprite" />
+            <animation-folder expanded="1">
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="1133210050559191" speed="5">
+                    <frame duration="1" hotspotX="0.501124" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.159551" y="0.0863636" />
+                            <point x="0.510112" y="0.00909091" />
+                            <point x="0.860674" y="0.0863636" />
+                            <point x="0.510112" y="0.836364" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Pause" sid="1823125126405339">
+            <plugin id="Rex_Pause" />
+        </object-type>
+        <object-type name="tags" sid="8222926067774434">
+            <plugin id="Sprite" />
+            <animation-folder expanded="1">
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="6167251774936978" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="hit" sid="9726017159741907">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Fade" sid="5225422785657078">
+                    <behavior id="Fade" />
+                </behavior-type>
+                <behavior-type name="DestroyOutsideLayout" sid="6475598694648129">
+                    <behavior id="destroy" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder expanded="1">
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="8192189095311346" speed="5">
+                    <frame duration="1" hotspotX="0" hotspotY="0" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="EndGameText" sid="3248384213026834">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Fade" sid="5156142938988328">
+                    <behavior id="Fade" />
+                </behavior-type>
+                <behavior-type name="DestroyOutsideLayout" sid="1879573573164363">
+                    <behavior id="destroy" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder expanded="1">
+                <animation framecount="2" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="595353976623229" speed="0">
+                    <frame duration="1" hotspotX="0.502488" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.0447761" y="0.962766" />
+                            <point x="0.60199" y="0.0159574" />
+                            <point x="0.59204" y="1" />
+                            <point x="0.855721" y="0.978723" />
+                            <point x="0.60199" y="1" />
+                            <point x="0.353234" y="0.973404" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.0848214" y="0" />
+                            <point x="0.584821" y="0" />
+                            <point x="0.575893" y="0.047619" />
+                            <point x="0.8125" y="0" />
+                            <point x="0.584821" y="0.27381" />
+                            <point x="0.361607" y="0" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="About" sid="108038903838596">
+            <plugin id="Sprite" />
+            <animation-folder expanded="1">
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="7256355757189497" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.25" y="0.25" />
+                            <point x="0.5" y="0.125" />
+                            <point x="0.75" y="0.25" />
+                            <point x="0.875" y="0.5" />
+                            <point x="0.875" y="0.875" />
+                            <point x="0.5" y="1" />
+                            <point x="0.125" y="0.875" />
+                            <point x="0.125" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="logo" sid="9065267558445902">
+            <plugin id="Sprite" />
+            <animation-folder expanded="1">
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="3279479275393464" speed="5">
+                    <frame duration="1" hotspotX="0.500838" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.122278" y="0.121667" />
+                            <point x="0.499162" y="0.346667" />
+                            <point x="0.683417" y="0.315" />
+                            <point x="0.79397" y="0.5" />
+                            <point x="0.815745" y="0.816667" />
+                            <point x="0.499162" y="0.93" />
+                            <point x="0.172529" y="0.828333" />
+                            <point x="0.728643" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type global="1" name="Dictionary" sid="2664305681687467">
+            <plugin id="Dictionary" />
+        </object-type>
+    </object-folder>
+    <families />
+    <layout-folder expanded="1">
+        <layout>Game.xml</layout>
+        <layout>StartScreen.xml</layout>
+        <layout>Help.xml</layout>
+        <layout>About.xml</layout>
+    </layout-folder>
+    <event-folder expanded="1">
+        <event-sheet>GameEvents.xml</event-sheet>
+        <event-sheet>Startupevents.xml</event-sheet>
+        <event-sheet>Help.xml</event-sheet>
+        <event-sheet>Globals.xml</event-sheet>
+        <event-sheet>About.xml</event-sheet>
+    </event-folder>
+    <global-instances>
+        <global-instance type="Keyboard" uid="0" />
+        <global-instance type="Gamepad" uid="1">
+            <properties>
+                <analog-deadzone>25</analog-deadzone>
+            </properties>
+        </global-instance>
+        <global-instance type="Touch" uid="2">
+            <properties>
+                <use-mouse-input>Yes</use-mouse-input>
+            </properties>
+        </global-instance>
+        <global-instance type="Audio" uid="3">
+            <properties>
+                <timescale-audio>Off</timescale-audio>
+                <saveload>All</saveload>
+                <positioned-audio></positioned-audio>
+                <panning-model>HRTF</panning-model>
+                <distance-model>Inverse</distance-model>
+                <listener-z-height>600</listener-z-height>
+                <reference-distance>600</reference-distance>
+                <maximum-distance>10000</maximum-distance>
+                <roll-off-factor>1</roll-off-factor>
+                <speed-of-sound>5000</speed-of-sound>
+                <doppler-factor>1</doppler-factor>
+            </properties>
+        </global-instance>
+        <global-instance type="Browser" uid="4" />
+        <global-instance type="WebStorage" uid="5" />
+        <global-instance type="Mouse" uid="8" />
+        <global-instance type="Function" uid="16" />
+        <global-instance type="Pause" uid="25" />
+    </global-instances>
+    <sounds-folder expanded="1">
+        <file name="BonusLaser.m4a" />
+        <file name="BonusLaser.ogg" />
+        <file name="BonusLaser.wav" />
+        <file name="BonusPhoton.m4a" />
+        <file name="BonusPhoton.ogg" />
+        <file name="BonusPhoton.wav" />
+        <file name="BonusPlasma.m4a" />
+        <file name="BonusPlasma.ogg" />
+        <file name="BonusPlasma.wav" />
+        <file name="BonusShock.m4a" />
+        <file name="BonusShock.ogg" />
+        <file name="BonusShock.wav" />
+        <file name="BonusTri.m4a" />
+        <file name="BonusTri.ogg" />
+        <file name="BonusTri.wav" />
+        <file name="CannonSoft.m4a" />
+        <file name="CannonSoft.ogg" />
+        <file name="CannonSoft.wav" />
+        <file name="jingle_bells.ogg" />
+    </sounds-folder>
+    <music-folder expanded="0">
+        <file name="8bp038-01.ogg" />
+        <file name="8bp038-02.ogg" />
+        <file name="8bp038-03.ogg" />
+        <file name="8bp038-04.ogg" />
+        <file name="8bp038-05.ogg" />
+        <file name="8bp038-06.ogg" />
+        <file name="8bp038-07.ogg" />
+        <file name="8bp038-08.ogg" />
+    </music-folder>
+    <files-folder expanded="0">
+        <file-folder expanded="0" name="Icons">
+            <file name="icon-16.png" />
+            <file name="icon-32.png" />
+            <file name="icon-114.png" />
+            <file name="icon-128.png" />
+            <file name="icon-256.png" />
+            <file name="loading-logo.png" />
+        </file-folder>
+    </files-folder>
+</c2project>

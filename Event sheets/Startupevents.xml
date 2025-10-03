@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>Startupevents</name>
+    <events>
+        <event-block sid="1009720150922663">
+            <conditions>
+                <condition id="0" name="On key pressed" sid="6603436919323045" type="Keyboard">
+                    <param id="0" name="Key">32 (Space)</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-2" name="Go to layout" sid="4988659121461005" type="System">
+                    <param id="0" name="Layout">Help</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="4428549118799681">
+            <conditions>
+                <condition id="-6" name="Every X seconds" sid="6600900740483327" type="System">
+                    <param id="0" name="Interval (seconds)">0.01</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-3" name="Create object" sid="9434047221140661" type="System">
+                    <param id="0" name="Object to create">Snow</param>
+                    <param id="1" name="Layer">2</param>
+                    <param id="2" name="X">random(0,WindowWidth)</param>
+                    <param id="3" name="Y">random(0,WindowHeight)</param>
+                </action>
+                <action id="9" name="Set scale" sid="1030625348153605" type="Snow">
+                    <param id="0" name="Scale">random(1,4)</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="471585518441737">
+            <conditions>
+                <condition id="-1" name="Every tick" sid="7351635923419666" type="System" />
+            </conditions>
+            <actions>
+                <action id="-2" name="Set Y" sid="7971537968797992" type="Snow">
+                    <param id="0" name="Y">Self.Y+(dt*60)</param>
+                </action>
+                <action id="-3" name="Set position" sid="6832193461552296" type="Target">
+                    <param id="0" name="X">mouse.x</param>
+                    <param id="1" name="Y">mouse.Y</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="784754583852105">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="944024675092644" type="System" />
+            </conditions>
+            <actions>
+                <action id="4" name="Preload" sid="4650416372762106" type="Audio">
+                    <param id="0" name="Audio file">jingle_bells</param>
+                </action>
+                <action id="0" name="Play" sid="195008667157709" type="Audio">
+                    <param id="0" name="Audio file">jingle_bells</param>
+                    <param id="2" name="Loop">1</param>
+                    <param id="3" name="Volume">0</param>
+                    <param id="1" name="Tag (optional)">&quot;JingleBells&quot;</param>
+                </action>
+                <action id="-13" name="Set time scale" sid="4328899785673547" type="System">
+                    <param id="0" name="Time scale">1</param>
+                </action>
+                <action id="0" name="Set cursor style" sid="8334390116221274" type="Mouse">
+                    <param id="0" name="Cursor style">7</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="490816956147304">
+                    <conditions>
+                        <condition id="3" name="Local key exists" sid="3582755138023632" type="WebStorage">
+                            <param id="0" name="Key">&quot;HighScore&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="7010999943866885" type="System">
+                            <param id="0" name="Variable">HighScore</param>
+                            <param id="1" name="Value">WebStorage.LocalValue(&quot;HighScore&quot;)</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="5178230902058771">
+            <conditions>
+                <condition id="6" name="On object clicked" sid="8141345205437669" type="Mouse">
+                    <param id="0" name="Mouse button">0</param>
+                    <param id="1" name="Click type">0</param>
+                    <param id="2" name="Object clicked">About</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-25" name="Go to layout (by name)" sid="8065793003062703" type="System">
+                    <param id="0" name="Layout">&quot;About&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+    </events>
+</c2eventsheet>

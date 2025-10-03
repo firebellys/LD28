@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>About</name>
+    <events>
+        <event-block sid="7599092547050927">
+            <conditions>
+                <condition id="0" name="On key pressed" sid="812655339192061" type="Keyboard">
+                    <param id="0" name="Key">32 (Space)</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-2" name="Go to layout" sid="3209763639956594" type="System">
+                    <param id="0" name="Layout">StartScreen</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="1681028782870986">
+            <conditions>
+                <condition id="-6" name="Every X seconds" sid="9004681925674686" type="System">
+                    <param id="0" name="Interval (seconds)">0.01</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-3" name="Create object" sid="6336748261706561" type="System">
+                    <param id="0" name="Object to create">Snow</param>
+                    <param id="1" name="Layer">2</param>
+                    <param id="2" name="X">random(0,WindowWidth)</param>
+                    <param id="3" name="Y">random(0,WindowHeight)</param>
+                </action>
+                <action id="9" name="Set scale" sid="6478456999880721" type="Snow">
+                    <param id="0" name="Scale">random(1,4)</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="2162378684831803">
+            <conditions>
+                <condition id="-1" name="Every tick" sid="6568912366597706" type="System" />
+            </conditions>
+            <actions>
+                <action id="-2" name="Set Y" sid="6156975594023505" type="Snow">
+                    <param id="0" name="Y">Self.Y+(dt*60)</param>
+                </action>
+            </actions>
+        </event-block>
+    </events>
+</c2eventsheet>

@@ -1,0 +1,1337 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>GameEvents</name>
+    <events>
+        <event-group description="" sid="6389358647531741" title="Startup">
+            <sub-events>
+                <event-block sid="2607336458549643">
+                    <conditions>
+                        <condition id="-2" name="On start of layout" sid="5580586479200126" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="7" name="Play (by name)" sid="6057147124802166" type="Audio">
+                            <param id="0" name="Folder">0</param>
+                            <param id="1" name="Audio file name">&quot;8bp038-0&quot;&amp;floor(random(1,9))</param>
+                            <param id="3" name="Loop">0</param>
+                            <param id="4" name="Volume">0</param>
+                            <param id="2" name="Tag (optional)">&quot;BGMusic&quot;</param>
+                        </action>
+                        <action id="0" name="Set cursor style" sid="4267941255610324" type="Mouse">
+                            <param id="0" name="Cursor style">7</param>
+                        </action>
+                        <action behavior="Pin" id="0" name="Pin to object" sid="1180454358448524" type="PickUptext">
+                            <param id="0" name="Pin to">ItemPickUp</param>
+                            <param id="1" name="Mode">0</param>
+                        </action>
+                        <action behavior="Flash" id="0" name="Flash" sid="9321480187378427" type="SANTA">
+                            <param id="0" name="&apos;On&apos; time">0.1</param>
+                            <param id="1" name="&apos;Off&apos; time">0.1</param>
+                            <param id="2" name="Duration">3</param>
+                        </action>
+                        <action id="6" name="Stop" sid="4905724981514717" type="Audio">
+                            <param id="0" name="Tag">&quot;JingleBells&quot;</param>
+                        </action>
+                        <action id="-13" name="Set time scale" sid="1863173345174471" type="System">
+                            <param id="0" name="Time scale">1</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="4773840588676611">
+                            <conditions>
+                                <condition id="-12" name="Repeat" sid="3863207938456738" type="System">
+                                    <param id="0" name="Count">40</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-3" name="Create object" sid="4220077792700857" type="System">
+                                    <param id="0" name="Object to create">ExplodableThing</param>
+                                    <param id="1" name="Layer">0</param>
+                                    <param id="2" name="X">random(0,WindowWidth)</param>
+                                    <param id="3" name="Y">random(0,WindowHeight)</param>
+                                </action>
+                                <action id="-24" name="Move to top" sid="9417961871234997" type="ExplodableThing" />
+                                <action id="5" name="Set frame" sid="5226333548779509" type="ExplodableThing">
+                                    <param id="0" name="Frame number">floor(random(0,4))</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-group description="" sid="8738013459713092" title="Preload Sounds">
+                            <sub-events>
+                                <event-block sid="2267681029296908">
+                                    <conditions />
+                                    <actions>
+                                        <action id="4" name="Preload" sid="9402562706152035" type="Audio">
+                                            <param id="0" name="Audio file">CannonSoft</param>
+                                        </action>
+                                        <action id="4" name="Preload" sid="2129786247100298" type="Audio">
+                                            <param id="0" name="Audio file">BonusPhoton</param>
+                                        </action>
+                                        <action id="4" name="Preload" sid="8368222244499764" type="Audio">
+                                            <param id="0" name="Audio file">BonusShock</param>
+                                        </action>
+                                        <action id="4" name="Preload" sid="4083131275387701" type="Audio">
+                                            <param id="0" name="Audio file">BonusLaser</param>
+                                        </action>
+                                        <action id="4" name="Preload" sid="3444513117061426" type="Audio">
+                                            <param id="0" name="Audio file">BonusPlasma</param>
+                                        </action>
+                                        <action id="4" name="Preload" sid="8083208411838467" type="Audio">
+                                            <param id="0" name="Audio file">BonusTri</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-group>
+                        <event-group description="" sid="237707070778268" title="Generate Enemies">
+                            <sub-events>
+                                <event-block sid="2267681029296908">
+                                    <conditions>
+                                        <condition id="-12" name="Repeat" sid="4527786790225556" type="System">
+                                            <param id="0" name="Count">30</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-3" name="Create object" sid="3259601326767537" type="System">
+                                            <param id="0" name="Object to create">Kid</param>
+                                            <param id="1" name="Layer">1</param>
+                                            <param id="2" name="X">random(0,LayoutWidth)</param>
+                                            <param id="3" name="Y">random(0,LayoutHeight)</param>
+                                        </action>
+                                        <action id="5" name="Set frame" sid="2431974455860717" type="Kid">
+                                            <param id="0" name="Frame number">floor(random(0,7))</param>
+                                        </action>
+                                        <action id="-11" name="Add to" sid="9258702367035431" type="SANTA">
+                                            <param id="0" name="Instance variable">KidsLeft</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                        <action id="0" name="Set text" sid="3751278477933023" type="NaughtyLeft">
+                                            <param id="0" name="Text">santa.KidsLeft</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="6759696466187144">
+                                    <conditions>
+                                        <condition id="-12" name="Repeat" sid="3062360373709015" type="System">
+                                            <param id="0" name="Count">CurrentLevel</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-3" name="Create object" sid="5315679399234511" type="System">
+                                            <param id="0" name="Object to create">RoboSanta</param>
+                                            <param id="1" name="Layer">1</param>
+                                            <param id="2" name="X">random(120,WindowWidth-120)</param>
+                                            <param id="3" name="Y">random(120,Windowheight-120)</param>
+                                        </action>
+                                        <action id="-10" name="Set value" sid="6763688725685746" type="RoboSanta">
+                                            <param id="0" name="Instance variable">TargetX</param>
+                                            <param id="1" name="Value">self.X</param>
+                                        </action>
+                                        <action id="-10" name="Set value" sid="2145107604535908" type="RoboSanta">
+                                            <param id="0" name="Instance variable">TargetY</param>
+                                            <param id="1" name="Value">self.y</param>
+                                        </action>
+                                        <action id="-10" name="Set value" sid="6632082564521202" type="RoboSanta">
+                                            <param id="0" name="Instance variable">SpawnX</param>
+                                            <param id="1" name="Value">self.X</param>
+                                        </action>
+                                        <action id="-10" name="Set value" sid="4901904710843885" type="RoboSanta">
+                                            <param id="0" name="Instance variable">SpawnY</param>
+                                            <param id="1" name="Value">self.y</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-group>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-block sid="6336841189459472">
+            <conditions>
+                <condition id="0" name="On key pressed" sid="1059627753729912" type="Keyboard">
+                    <param id="0" name="Key">27 (Esc)</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Toggle pause" sid="137311295251063" type="Pause" />
+                <action id="0" name="Play" sid="6360374597864522" type="Audio">
+                    <param id="0" name="Audio file">BonusTri</param>
+                    <param id="2" name="Loop">0</param>
+                    <param id="3" name="Volume">-10</param>
+                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="8389008816585984">
+                    <conditions>
+                        <condition id="-9" name="Is visible" sid="1457571385408241" type="PASUED" />
+                    </conditions>
+                    <actions>
+                        <action id="-15" name="Set visible" sid="4027535481755444" type="PASUED">
+                            <param id="0" name="Visibility">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="1448288163272049">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="8332465853015189" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-15" name="Set visible" sid="3733197692894512" type="PASUED">
+                            <param id="0" name="Visibility">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="1723542268953697">
+            <conditions>
+                <condition id="2" inverted="1" name="Is pause" sid="7022048210990706" type="Pause" />
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-group description="" sid="5145918621293473" title="Every X Time">
+                    <sub-events>
+                        <event-block sid="7235991355107495">
+                            <conditions>
+                                <condition id="-1" name="Every tick" sid="1879473127794407" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="-2" name="Set Y" sid="7689940624779472" type="Snow">
+                                    <param id="0" name="Y">Self.Y+(dt*60)</param>
+                                </action>
+                                <action behavior="Bullet" id="3" name="Set angle of motion" sid="4124222938860135" type="Kid">
+                                    <param id="0" name="Angle">angle(kid.X, kid.Y, santa.X, SANTA.Y)</param>
+                                </action>
+                                <action id="-3" name="Set position" sid="6288413892586163" type="Target">
+                                    <param id="0" name="X">mouse.x</param>
+                                    <param id="1" name="Y">mouse.Y</param>
+                                </action>
+                                <action id="-3" name="Set position" sid="3461952419214158" type="RoboSanta">
+                                    <param id="0" name="X">lerp(RoboSanta.X, RoboSanta.TargetX, 0.05)</param>
+                                    <param id="1" name="Y">lerp(RoboSanta.y, RoboSanta.Targety, 0.05)</param>
+                                </action>
+                                <action id="-1" name="Set X" sid="2105602691703547" type="ItemPickUp">
+                                    <param id="0" name="X">lerp(ItemPickUp.X,ItemPickUp.TargetX, 0.05)</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="4915971785283614">
+                                    <conditions>
+                                        <condition id="-11" name="For Each" sid="2082411941708473" type="System">
+                                            <param id="0" name="Object">RoboSanta</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions />
+                                    <sub-events>
+                                        <event-block sid="9260998466270193">
+                                            <conditions>
+                                                <condition id="-8" name="Compare two values" sid="6016481938228119" type="System">
+                                                    <param id="0" name="First value">distance(santa.X,santa.Y,RoboSanta.X,RoboSanta.Y)</param>
+                                                    <param id="1" name="Comparison">2</param>
+                                                    <param id="2" name="Second value">200</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-13" name="Set boolean" sid="8896825860594132" type="RoboSanta">
+                                                    <param id="0" name="Instance variable">Active</param>
+                                                    <param id="1" name="Value">1</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="3708322911268379">
+                                            <conditions>
+                                                <condition id="-22" name="Else" sid="1214624450362119" type="System" />
+                                            </conditions>
+                                            <actions>
+                                                <action id="-13" name="Set boolean" sid="8573381163610816" type="RoboSanta">
+                                                    <param id="0" name="Instance variable">Active</param>
+                                                    <param id="1" name="Value">0</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="9513120578506897">
+                            <conditions>
+                                <condition id="-6" name="Every X seconds" sid="4003632392101881" type="System">
+                                    <param id="0" name="Interval (seconds)">1.0</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="4834179603942826">
+                                    <conditions>
+                                        <condition id="-16" name="Pick random instance" sid="3313482942641272" type="System">
+                                            <param id="0" name="Object">Kid</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions />
+                                    <sub-events>
+                                        <event-block sid="1312434115776947">
+                                            <conditions>
+                                                <condition id="7" name="Is mirrored" sid="4591725108783469" type="Kid" />
+                                            </conditions>
+                                            <actions>
+                                                <action id="7" name="Set mirrored" sid="2308379489869625" type="Kid">
+                                                    <param id="0" name="State">1</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="3645162842461923">
+                                            <conditions>
+                                                <condition id="-22" name="Else" sid="37665928920976" type="System" />
+                                            </conditions>
+                                            <actions>
+                                                <action id="7" name="Set mirrored" sid="8424154420457241" type="Kid">
+                                                    <param id="0" name="State">0</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="5636998487959903">
+                            <conditions>
+                                <condition id="-6" name="Every X seconds" sid="8494675069257241" type="System">
+                                    <param id="0" name="Interval (seconds)">0.01</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-3" name="Create object" sid="9718646691748119" type="System">
+                                    <param id="0" name="Object to create">Snow</param>
+                                    <param id="1" name="Layer">2</param>
+                                    <param id="2" name="X">random(0,WindowWidth)</param>
+                                    <param id="3" name="Y">random(0,WindowHeight)</param>
+                                </action>
+                                <action id="9" name="Set scale" sid="1756464884269954" type="Snow">
+                                    <param id="0" name="Scale">random(1,4)</param>
+                                </action>
+                                <action behavior="Rotate" id="0" name="Set speed" sid="4196498903271307" type="Snow">
+                                    <param id="0" name="Speed">random(-20,20)</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="7202670528577665">
+                            <conditions>
+                                <condition id="2" name="Mouse button is down" sid="2107345459497474" type="Mouse">
+                                    <param id="0" name="Mouse button">0</param>
+                                </condition>
+                                <condition id="-6" name="Every X seconds" sid="2530562578287519" type="System">
+                                    <param id="0" name="Interval (seconds)">Santa.RoF</param>
+                                </condition>
+                                <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="6119294278308607" type="SANTA">
+                                    <param id="0" name="Instance variable">NextLevel</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Spawn another object" sid="5178701367300075" type="SANTA">
+                                    <param id="0" name="Object">Bullet</param>
+                                    <param id="1" name="Layer">1</param>
+                                    <param id="2" name="Image point">0</param>
+                                </action>
+                                <action behavior="Bullet" id="3" name="Set angle of motion" sid="1136231018632002" type="Bullet">
+                                    <param id="0" name="Angle">angle(SANTA.X, santa.Y, mouse.X, mouse.Y)+random(-5,5)</param>
+                                </action>
+                                <action id="5" name="Set frame" sid="7607731488303407" type="Bullet">
+                                    <param id="0" name="Frame number">floor(random(0,5))</param>
+                                </action>
+                                <action id="-25" name="Move to bottom" sid="7437470769349172" type="Bullet" />
+                                <action id="9" name="Set scale" sid="8762579161137002" type="Bullet">
+                                    <param id="0" name="Scale">(random(0.5,1))</param>
+                                </action>
+                                <action id="0" name="Play" sid="583537427293703" type="Audio">
+                                    <param id="0" name="Audio file">CannonSoft</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">-25</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="1208956567381133">
+                                    <conditions>
+                                        <condition id="-6" name="Every X seconds" sid="6518959228081647" type="System">
+                                            <param id="0" name="Interval (seconds)">0.5</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions />
+                                    <sub-events>
+                                        <event-block sid="2734367544456096">
+                                            <conditions>
+                                                <condition id="-7" name="Compare instance variable" sid="2417956971667665" type="SANTA">
+                                                    <param id="0" name="Instance variable">PowerUps</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">1</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Spawn another object" sid="2710405244910077" type="SANTA">
+                                                    <param id="0" name="Object">Bullet</param>
+                                                    <param id="1" name="Layer">1</param>
+                                                    <param id="2" name="Image point">0</param>
+                                                </action>
+                                                <action behavior="Bullet" id="3" name="Set angle of motion" sid="4566657498364978" type="Bullet">
+                                                    <param id="0" name="Angle">0</param>
+                                                </action>
+                                                <action id="5" name="Set frame" sid="9851167979945875" type="Bullet">
+                                                    <param id="0" name="Frame number">floor(random(0,5))</param>
+                                                </action>
+                                                <action id="-25" name="Move to bottom" sid="4843968488297608" type="Bullet" />
+                                                <action id="9" name="Set scale" sid="8382965185440729" type="Bullet">
+                                                    <param id="0" name="Scale">(random(0.5,1))</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="5474198494628593">
+                                            <conditions>
+                                                <condition id="-22" name="Else" sid="3396996125642722" type="System" />
+                                                <condition id="-7" name="Compare instance variable" sid="959820205894143" type="SANTA">
+                                                    <param id="0" name="Instance variable">PowerUps</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">2</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Spawn another object" sid="6537736196845664" type="SANTA">
+                                                    <param id="0" name="Object">Bullet</param>
+                                                    <param id="1" name="Layer">1</param>
+                                                    <param id="2" name="Image point">0</param>
+                                                </action>
+                                                <action behavior="Bullet" id="3" name="Set angle of motion" sid="7535755725646536" type="Bullet">
+                                                    <param id="0" name="Angle">0</param>
+                                                </action>
+                                                <action id="5" name="Set frame" sid="8526934281200024" type="Bullet">
+                                                    <param id="0" name="Frame number">floor(random(0,5))</param>
+                                                </action>
+                                                <action id="-25" name="Move to bottom" sid="434940379290953" type="Bullet" />
+                                                <action id="9" name="Set scale" sid="358147084269045" type="Bullet">
+                                                    <param id="0" name="Scale">(random(0.5,1))</param>
+                                                </action>
+                                                <action id="0" name="Spawn another object" sid="5683801143504641" type="SANTA">
+                                                    <param id="0" name="Object">Bullet</param>
+                                                    <param id="1" name="Layer">1</param>
+                                                    <param id="2" name="Image point">0</param>
+                                                </action>
+                                                <action behavior="Bullet" id="3" name="Set angle of motion" sid="9859321990381695" type="Bullet">
+                                                    <param id="0" name="Angle">90</param>
+                                                </action>
+                                                <action id="5" name="Set frame" sid="7652726026080371" type="Bullet">
+                                                    <param id="0" name="Frame number">floor(random(0,5))</param>
+                                                </action>
+                                                <action id="-25" name="Move to bottom" sid="5298376742165434" type="Bullet" />
+                                                <action id="9" name="Set scale" sid="2422271052578377" type="Bullet">
+                                                    <param id="0" name="Scale">(random(0.5,1))</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="268805241003128">
+                                            <conditions>
+                                                <condition id="-22" name="Else" sid="7925658461006472" type="System" />
+                                                <condition id="-7" name="Compare instance variable" sid="7576201327894337" type="SANTA">
+                                                    <param id="0" name="Instance variable">PowerUps</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">3</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Spawn another object" sid="280774638956521" type="SANTA">
+                                                    <param id="0" name="Object">Bullet</param>
+                                                    <param id="1" name="Layer">1</param>
+                                                    <param id="2" name="Image point">0</param>
+                                                </action>
+                                                <action behavior="Bullet" id="3" name="Set angle of motion" sid="1277931553163029" type="Bullet">
+                                                    <param id="0" name="Angle">0</param>
+                                                </action>
+                                                <action id="5" name="Set frame" sid="1039749665050457" type="Bullet">
+                                                    <param id="0" name="Frame number">floor(random(0,5))</param>
+                                                </action>
+                                                <action id="-25" name="Move to bottom" sid="3121830362912642" type="Bullet" />
+                                                <action id="9" name="Set scale" sid="6925609938604446" type="Bullet">
+                                                    <param id="0" name="Scale">(random(0.5,1))</param>
+                                                </action>
+                                                <action id="0" name="Spawn another object" sid="2942130489065595" type="SANTA">
+                                                    <param id="0" name="Object">Bullet</param>
+                                                    <param id="1" name="Layer">1</param>
+                                                    <param id="2" name="Image point">0</param>
+                                                </action>
+                                                <action behavior="Bullet" id="3" name="Set angle of motion" sid="2499646635955169" type="Bullet">
+                                                    <param id="0" name="Angle">90</param>
+                                                </action>
+                                                <action id="5" name="Set frame" sid="6249612179373312" type="Bullet">
+                                                    <param id="0" name="Frame number">floor(random(0,5))</param>
+                                                </action>
+                                                <action id="-25" name="Move to bottom" sid="8145652340938412" type="Bullet" />
+                                                <action id="9" name="Set scale" sid="4992826008966235" type="Bullet">
+                                                    <param id="0" name="Scale">(random(0.5,1))</param>
+                                                </action>
+                                                <action id="0" name="Spawn another object" sid="4851713149349548" type="SANTA">
+                                                    <param id="0" name="Object">Bullet</param>
+                                                    <param id="1" name="Layer">1</param>
+                                                    <param id="2" name="Image point">0</param>
+                                                </action>
+                                                <action behavior="Bullet" id="3" name="Set angle of motion" sid="7574214542280048" type="Bullet">
+                                                    <param id="0" name="Angle">180</param>
+                                                </action>
+                                                <action id="5" name="Set frame" sid="251033015702691" type="Bullet">
+                                                    <param id="0" name="Frame number">floor(random(0,5))</param>
+                                                </action>
+                                                <action id="-25" name="Move to bottom" sid="9765041791316276" type="Bullet" />
+                                                <action id="9" name="Set scale" sid="8388693463896507" type="Bullet">
+                                                    <param id="0" name="Scale">(random(0.5,1))</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="7295384980036475">
+                                            <conditions>
+                                                <condition id="-22" name="Else" sid="3193520818804777" type="System" />
+                                                <condition id="-7" name="Compare instance variable" sid="7332615690245332" type="SANTA">
+                                                    <param id="0" name="Instance variable">PowerUps</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">4</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Spawn another object" sid="9736140126838986" type="SANTA">
+                                                    <param id="0" name="Object">Bullet</param>
+                                                    <param id="1" name="Layer">1</param>
+                                                    <param id="2" name="Image point">0</param>
+                                                </action>
+                                                <action behavior="Bullet" id="3" name="Set angle of motion" sid="5778185113847131" type="Bullet">
+                                                    <param id="0" name="Angle">0</param>
+                                                </action>
+                                                <action id="5" name="Set frame" sid="2896228902946087" type="Bullet">
+                                                    <param id="0" name="Frame number">floor(random(0,5))</param>
+                                                </action>
+                                                <action id="-25" name="Move to bottom" sid="8938580457242339" type="Bullet" />
+                                                <action id="9" name="Set scale" sid="807816284927471" type="Bullet">
+                                                    <param id="0" name="Scale">(random(0.5,1))</param>
+                                                </action>
+                                                <action id="0" name="Spawn another object" sid="3710023002618178" type="SANTA">
+                                                    <param id="0" name="Object">Bullet</param>
+                                                    <param id="1" name="Layer">1</param>
+                                                    <param id="2" name="Image point">0</param>
+                                                </action>
+                                                <action behavior="Bullet" id="3" name="Set angle of motion" sid="5665282300891789" type="Bullet">
+                                                    <param id="0" name="Angle">90</param>
+                                                </action>
+                                                <action id="5" name="Set frame" sid="7097450119929899" type="Bullet">
+                                                    <param id="0" name="Frame number">floor(random(0,5))</param>
+                                                </action>
+                                                <action id="-25" name="Move to bottom" sid="3609414798553593" type="Bullet" />
+                                                <action id="9" name="Set scale" sid="9517100608818182" type="Bullet">
+                                                    <param id="0" name="Scale">(random(0.5,1))</param>
+                                                </action>
+                                                <action id="0" name="Spawn another object" sid="2974682305331963" type="SANTA">
+                                                    <param id="0" name="Object">Bullet</param>
+                                                    <param id="1" name="Layer">1</param>
+                                                    <param id="2" name="Image point">0</param>
+                                                </action>
+                                                <action behavior="Bullet" id="3" name="Set angle of motion" sid="3964357008929653" type="Bullet">
+                                                    <param id="0" name="Angle">180</param>
+                                                </action>
+                                                <action id="5" name="Set frame" sid="85138437833708" type="Bullet">
+                                                    <param id="0" name="Frame number">floor(random(0,5))</param>
+                                                </action>
+                                                <action id="-25" name="Move to bottom" sid="1926940426875847" type="Bullet" />
+                                                <action id="9" name="Set scale" sid="9316970394755635" type="Bullet">
+                                                    <param id="0" name="Scale">(random(0.5,1))</param>
+                                                </action>
+                                                <action id="0" name="Spawn another object" sid="9149471111626437" type="SANTA">
+                                                    <param id="0" name="Object">Bullet</param>
+                                                    <param id="1" name="Layer">1</param>
+                                                    <param id="2" name="Image point">0</param>
+                                                </action>
+                                                <action behavior="Bullet" id="3" name="Set angle of motion" sid="984682392728164" type="Bullet">
+                                                    <param id="0" name="Angle">270</param>
+                                                </action>
+                                                <action id="5" name="Set frame" sid="8043299094431471" type="Bullet">
+                                                    <param id="0" name="Frame number">floor(random(0,5))</param>
+                                                </action>
+                                                <action id="-25" name="Move to bottom" sid="992504565021187" type="Bullet" />
+                                                <action id="9" name="Set scale" sid="7867410187201276" type="Bullet">
+                                                    <param id="0" name="Scale">(random(0.5,1))</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="6378022916638322">
+                                            <conditions>
+                                                <condition id="-22" name="Else" sid="4901873129352506" type="System" />
+                                                <condition id="-7" name="Compare instance variable" sid="7301008258407248" type="SANTA">
+                                                    <param id="0" name="Instance variable">PowerUps</param>
+                                                    <param id="1" name="Comparison">4</param>
+                                                    <param id="2" name="Value">4</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions />
+                                            <sub-events>
+                                                <event-block sid="358043803083845">
+                                                    <conditions>
+                                                        <condition id="-12" name="Repeat" sid="8324221304782334" type="System">
+                                                            <param id="0" name="Count">8</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="0" name="Spawn another object" sid="7962948718288627" type="SANTA">
+                                                            <param id="0" name="Object">Bullet</param>
+                                                            <param id="1" name="Layer">1</param>
+                                                            <param id="2" name="Image point">0</param>
+                                                        </action>
+                                                        <action behavior="Bullet" id="3" name="Set angle of motion" sid="3808062027074531" type="Bullet">
+                                                            <param id="0" name="Angle">loopindex*45</param>
+                                                        </action>
+                                                        <action id="5" name="Set frame" sid="9507868615297787" type="Bullet">
+                                                            <param id="0" name="Frame number">floor(random(0,5))</param>
+                                                        </action>
+                                                        <action id="-25" name="Move to bottom" sid="6856675015748285" type="Bullet" />
+                                                        <action id="9" name="Set scale" sid="7828625452535597" type="Bullet">
+                                                            <param id="0" name="Scale">(random(0.5,1))</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                            </sub-events>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="9165921567427516">
+                            <conditions>
+                                <condition id="-6" name="Every X seconds" sid="1897971596938668" type="System">
+                                    <param id="0" name="Interval (seconds)">0.25</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Spawn another object" sid="7534476934955716" type="SANTA">
+                                    <param id="0" name="Object">SANTAFade</param>
+                                    <param id="1" name="Layer">0</param>
+                                    <param id="2" name="Image point">0</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="6246464588117287">
+                                    <conditions>
+                                        <condition id="-8" name="Is boolean instance variable set" sid="8366708754468604" type="RoboSanta">
+                                            <param id="0" name="Instance variable">Active</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Spawn another object" sid="2360593567865371" type="RoboSanta">
+                                            <param id="0" name="Object">RoboSantaMissiles</param>
+                                            <param id="1" name="Layer">1</param>
+                                            <param id="2" name="Image point">0</param>
+                                        </action>
+                                        <action id="-22" name="Set angle toward position" sid="7839650902764556" type="RoboSantaMissiles">
+                                            <param id="0" name="X">Santa.X</param>
+                                            <param id="1" name="Y">Santa.Y</param>
+                                        </action>
+                                        <action behavior="Bullet" id="3" name="Set angle of motion" sid="2481650600970585" type="RoboSantaMissiles">
+                                            <param id="0" name="Angle">self.Angle</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="4144184100146833">
+                            <conditions>
+                                <condition id="-6" name="Every X seconds" sid="244295088223462" type="System">
+                                    <param id="0" name="Interval (seconds)">0.25</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Spawn another object" sid="7554348116672371" type="Bullet">
+                                    <param id="0" name="Object">BulletFade</param>
+                                    <param id="1" name="Layer">1</param>
+                                    <param id="2" name="Image point">0</param>
+                                </action>
+                                <action id="-25" name="Move to bottom" sid="7644306651900254" type="BulletFade" />
+                                <action id="5" name="Set frame" sid="7601430582686334" type="BulletFade">
+                                    <param id="0" name="Frame number">Bullet.AnimationFrame</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="9931419814015564">
+                            <conditions>
+                                <condition id="-6" name="Every X seconds" sid="4408047555939477" type="System">
+                                    <param id="0" name="Interval (seconds)">2</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Spawn another object" sid="2088934973214409" type="Bullet">
+                                    <param id="0" name="Object">BulletFade</param>
+                                    <param id="1" name="Layer">1</param>
+                                    <param id="2" name="Image point">0</param>
+                                </action>
+                                <action id="-25" name="Move to bottom" sid="4348596192398992" type="BulletFade" />
+                                <action id="5" name="Set frame" sid="660268526058703" type="BulletFade">
+                                    <param id="0" name="Frame number">Bullet.AnimationFrame</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="3488072265054575">
+                                    <conditions>
+                                        <condition id="-8" name="Is boolean instance variable set" sid="6181545603310612" type="RoboSanta">
+                                            <param id="0" name="Instance variable">Active</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions />
+                                    <sub-events>
+                                        <event-block sid="1057437963641984">
+                                            <conditions>
+                                                <condition id="-12" name="Repeat" sid="4227852129241915" type="System">
+                                                    <param id="0" name="Count">8</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Spawn another object" sid="3470326039003834" type="RoboSanta">
+                                                    <param id="0" name="Object">Coal</param>
+                                                    <param id="1" name="Layer">1</param>
+                                                    <param id="2" name="Image point">0</param>
+                                                </action>
+                                                <action id="-18" name="Rotate clockwise" sid="1929676047881019" type="Coal">
+                                                    <param id="0" name="Degrees">loopindex*45</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="3080337360441475">
+                            <conditions>
+                                <condition id="-6" name="Every X seconds" sid="6379191803361004" type="System">
+                                    <param id="0" name="Interval (seconds)">5</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-10" name="Set value" sid="9769537027847904" type="RoboSanta">
+                                    <param id="0" name="Instance variable">TargetX</param>
+                                    <param id="1" name="Value">Self.SpawnX+random(-100,100)</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="2130849816604739" type="RoboSanta">
+                                    <param id="0" name="Instance variable">TargetY</param>
+                                    <param id="1" name="Value">Self.SpawnY+random(-100,100)</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-group>
+                <event-group description="" sid="2310787861391126" title="Controls">
+                    <sub-events>
+                        <event-block sid="1301754695300444">
+                            <conditions>
+                                <condition behavior="8Direction" id="0" name="Is moving" sid="4997395443034298" type="SANTA" />
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="4276610049061727">
+                                    <conditions>
+                                        <condition id="2" inverted="1" name="Is playing" sid="4413292047091607" type="SANTA">
+                                            <param id="0" name="Animation">&quot;Walking&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="4" name="Set animation" sid="6767184772204997" type="SANTA">
+                                            <param id="0" name="Animation">&quot;Walking&quot;</param>
+                                            <param id="1" name="From">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="86076929963033">
+                            <conditions>
+                                <condition id="1" name="Is overlapping another object" sid="798305858526529" type="SANTA">
+                                    <param id="0" name="Object">Drops</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Spawn another object" sid="9958340770703136" type="Drops">
+                                    <param id="0" name="Object">KillPoints</param>
+                                    <param id="1" name="Layer">1</param>
+                                    <param id="2" name="Image point">0</param>
+                                </action>
+                                <action id="0" name="Set text" sid="1975353328031814" type="KillPoints">
+                                    <param id="0" name="Text">&quot;+&quot;&amp;Drops.Bonus</param>
+                                </action>
+                                <action id="-2" name="Set Y" sid="2606874748688073" type="KillPoints">
+                                    <param id="0" name="Y">Self.Y-32</param>
+                                </action>
+                                <action behavior="Bullet" id="1" name="Set acceleration" sid="6775836016592682" type="Drops">
+                                    <param id="0" name="Acceleration">-random(800,4000)</param>
+                                </action>
+                                <action id="0" name="Play" sid="7188953765493073" type="Audio">
+                                    <param id="0" name="Audio file">BonusPlasma</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">-20</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                                <action id="-11" name="Add to" sid="5938496727710115" type="SANTA">
+                                    <param id="0" name="Instance variable">TotalHappy</param>
+                                    <param id="1" name="Value">Drops.Bonus</param>
+                                </action>
+                                <action id="0" name="Set text" sid="1461259234937883" type="HappyIndex">
+                                    <param id="0" name="Text">Santa.totalhappy</param>
+                                </action>
+                                <action id="-9" name="Destroy" sid="8195422095004685" type="Drops" />
+                            </actions>
+                            <sub-events>
+                                <event-block sid="4327749478414309">
+                                    <conditions />
+                                    <actions />
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="6854999519419546">
+                            <conditions>
+                                <condition behavior="8Direction" id="1" name="Compare speed" sid="6884665170361977" type="SANTA">
+                                    <param id="0" name="Comparison">0</param>
+                                    <param id="1" name="Speed">0</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="1312887074901838">
+                                    <conditions>
+                                        <condition id="2" name="Is playing" sid="8498223700011043" type="SANTA">
+                                            <param id="0" name="Animation">&quot;Walking&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="4" name="Set animation" sid="7221621229244828" type="SANTA">
+                                            <param id="0" name="Animation">&quot;Default&quot;</param>
+                                            <param id="1" name="From">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="6408307889541563">
+                            <conditions>
+                                <condition id="0" name="On collision with another object" sid="1056845685628698" type="Bullet">
+                                    <param id="0" name="Object">RoboSanta</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Destroy" sid="9106201898915983" type="Bullet" />
+                                <action id="0" name="Spawn another object" sid="7313222824878735" type="Bullet">
+                                    <param id="0" name="Object">Pop</param>
+                                    <param id="1" name="Layer">1</param>
+                                    <param id="2" name="Image point">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="2091306725099549">
+                            <conditions>
+                                <condition id="0" name="On collision with another object" sid="4979893090957434" type="Bullet">
+                                    <param id="0" name="Object">Kid</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Destroy" sid="2141567228871292" type="Bullet" />
+                                <action id="0" name="Spawn another object" sid="3843412753387736" type="Bullet">
+                                    <param id="0" name="Object">Pop</param>
+                                    <param id="1" name="Layer">1</param>
+                                    <param id="2" name="Image point">0</param>
+                                </action>
+                                <action id="-11" name="Add to" sid="3144787251336978" type="Kid">
+                                    <param id="0" name="Instance variable">HitsTaken</param>
+                                    <param id="1" name="Value">1</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="9735620715689347">
+                                    <conditions>
+                                        <condition id="7" name="Is mirrored" sid="8407235956669628" type="Kid" />
+                                    </conditions>
+                                    <actions>
+                                        <action id="-7" name="Set size" sid="6535219881848722" type="Kid">
+                                            <param id="0" name="Width">Kid.Width-1</param>
+                                            <param id="1" name="Height">Kid.Height+1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="7247945416651724">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="5375227908585226" type="System" />
+                                    </conditions>
+                                    <actions>
+                                        <action id="-7" name="Set size" sid="1428349690291691" type="Kid">
+                                            <param id="0" name="Width">Kid.Width+1</param>
+                                            <param id="1" name="Height">Kid.Height+1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <variable constant="0" name="DropCount" sid="2673222103670572" static="0" type="number">0</variable>
+                                <variable constant="0" name="ChanceOfItemCount" sid="8480548457842915" static="0" type="number">0</variable>
+                                <comment>Kid Explodes</comment>
+                                <event-block sid="2607055825612978">
+                                    <conditions>
+                                        <condition id="-7" name="Compare instance variable" sid="824975633714093" type="Kid">
+                                            <param id="0" name="Instance variable">HitsTaken</param>
+                                            <param id="1" name="Comparison">4</param>
+                                            <param id="2" name="Value">32</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Spawn another object" sid="3882769200370126" type="Kid">
+                                            <param id="0" name="Object">Pop</param>
+                                            <param id="1" name="Layer">1</param>
+                                            <param id="2" name="Image point">0</param>
+                                        </action>
+                                        <action id="0" name="Spawn another object" sid="8830790608407567" type="Kid">
+                                            <param id="0" name="Object">KillPoints</param>
+                                            <param id="1" name="Layer">1</param>
+                                            <param id="2" name="Image point">0</param>
+                                        </action>
+                                        <action id="-9" name="Destroy" sid="4240396077353776" type="Kid" />
+                                        <action id="0" name="Set text" sid="3507426090629841" type="KillPoints">
+                                            <param id="0" name="Text">&quot;+&quot;&amp;kid.Points</param>
+                                        </action>
+                                        <action id="-2" name="Set Y" sid="7545347694477688" type="KillPoints">
+                                            <param id="0" name="Y">Self.Y-32</param>
+                                        </action>
+                                        <action id="-9" name="Set value" sid="7780439152198159" type="System">
+                                            <param id="0" name="Variable">DropCount</param>
+                                            <param id="1" name="Value">floor(random(1,11))</param>
+                                        </action>
+                                        <action behavior="ScrollTo" id="0" name="Shake" sid="1006399757358058" type="SANTA">
+                                            <param id="0" name="Magnitude">5</param>
+                                            <param id="1" name="Duration">0.4</param>
+                                            <param id="2" name="Mode">0</param>
+                                        </action>
+                                        <action id="-12" name="Subtract from" sid="5849152547619646" type="SANTA">
+                                            <param id="0" name="Instance variable">KidsLeft</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                        <action id="0" name="Set text" sid="9997445768536404" type="NaughtyLeft">
+                                            <param id="0" name="Text">Santa.kidsleft</param>
+                                        </action>
+                                        <action id="-9" name="Set value" sid="5689879217135337" type="System">
+                                            <param id="0" name="Variable">ChanceOfItemCount</param>
+                                            <param id="1" name="Value">random(0,100)</param>
+                                        </action>
+                                    </actions>
+                                    <sub-events>
+                                        <event-block sid="9602025715552315">
+                                            <conditions>
+                                                <condition id="-14" name="Compare variable" sid="3451597318974516" type="System">
+                                                    <param id="0" name="Variable">ChanceOfItemCount</param>
+                                                    <param id="1" name="Comparison">4</param>
+                                                    <param id="2" name="Value">90</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Spawn another object" sid="1371250640374117" type="Kid">
+                                                    <param id="0" name="Object">PowerUp</param>
+                                                    <param id="1" name="Layer">1</param>
+                                                    <param id="2" name="Image point">0</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="7335073009866271">
+                                            <conditions>
+                                                <condition id="-12" name="Repeat" sid="7625184830576263" type="System">
+                                                    <param id="0" name="Count">10</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Spawn another object" sid="3831746064597147" type="Kid">
+                                                    <param id="0" name="Object">Drops</param>
+                                                    <param id="1" name="Layer">1</param>
+                                                    <param id="2" name="Image point">0</param>
+                                                </action>
+                                                <action behavior="Bullet" id="3" name="Set angle of motion" sid="7764828859552717" type="Drops">
+                                                    <param id="0" name="Angle">random(0,360)</param>
+                                                </action>
+                                                <action id="5" name="Set frame" sid="3670394869642253" type="Drops">
+                                                    <param id="0" name="Frame number">floor(random(0,2))</param>
+                                                </action>
+                                                <action behavior="Bullet" id="0" name="Set speed" sid="7254341617237166" type="Drops">
+                                                    <param id="0" name="Speed">floor(random(50,400))</param>
+                                                </action>
+                                                <action id="0" name="Spawn another object" sid="3923609614741523" type="Kid">
+                                                    <param id="0" name="Object">blood</param>
+                                                    <param id="1" name="Layer">1</param>
+                                                    <param id="2" name="Image point">0</param>
+                                                </action>
+                                                <action id="9" name="Set scale" sid="8693844286323705" type="blood">
+                                                    <param id="0" name="Scale">random(0.5,1.5)</param>
+                                                </action>
+                                                <action id="-3" name="Set position" sid="5139674278355852" type="blood">
+                                                    <param id="0" name="X">Self.X+random(-24,24)</param>
+                                                    <param id="1" name="Y">Self.Y+random(-24,24)</param>
+                                                </action>
+                                                <action id="-18" name="Rotate clockwise" sid="9406442362729889" type="blood">
+                                                    <param id="0" name="Degrees">random(0,360)</param>
+                                                </action>
+                                                <action id="-25" name="Move to bottom" sid="9842657007270624" type="blood" />
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="2020525360694334">
+                            <conditions>
+                                <condition id="2" name="Key is down" sid="4986248662097833" type="Keyboard">
+                                    <param id="0" name="Key">65 (A)</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action behavior="8Direction" id="7" name="Simulate control" sid="1641183688151643" type="SANTA">
+                                    <param id="0" name="Control">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="9087554452574174">
+                            <conditions>
+                                <condition id="2" name="Key is down" sid="9447029683584319" type="Keyboard">
+                                    <param id="0" name="Key">87 (W)</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action behavior="8Direction" id="7" name="Simulate control" sid="7855897407875303" type="SANTA">
+                                    <param id="0" name="Control">2</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="2790712677721581">
+                            <conditions>
+                                <condition id="2" name="Key is down" sid="7174923688148518" type="Keyboard">
+                                    <param id="0" name="Key">68 (D)</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action behavior="8Direction" id="7" name="Simulate control" sid="5590322502715361" type="SANTA">
+                                    <param id="0" name="Control">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="9380442399207502">
+                            <conditions>
+                                <condition id="2" name="Key is down" sid="7058587231835074" type="Keyboard">
+                                    <param id="0" name="Key">83 (S)</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action behavior="8Direction" id="7" name="Simulate control" sid="1953243213846692" type="SANTA">
+                                    <param id="0" name="Control">3</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-group>
+                <event-group description="" sid="5255157790268026" title="Other">
+                    <sub-events>
+                        <event-block sid="3304034342439287">
+                            <conditions>
+                                <condition id="0" name="On ended" sid="4492006227009556" type="Audio">
+                                    <param id="0" name="Tag">&quot;BGMusic&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="7" name="Play (by name)" sid="7215438580615262" type="Audio">
+                                    <param id="0" name="Folder">0</param>
+                                    <param id="1" name="Audio file name">&quot;8bp038-0&quot;&amp;floor(random(1,9))</param>
+                                    <param id="3" name="Loop">0</param>
+                                    <param id="4" name="Volume">-20</param>
+                                    <param id="2" name="Tag (optional)">&quot;BGMusic&quot;</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="8179091407338468">
+                                    <conditions />
+                                    <actions />
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="2542043657111442">
+                            <conditions>
+                                <condition id="0" name="On collision with another object" sid="8006812037832026" type="RoboSantaMissiles">
+                                    <param id="0" name="Object">Kid</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Spawn another object" sid="6759783455415356" type="Kid">
+                                    <param id="0" name="Object">Pop</param>
+                                    <param id="1" name="Layer">1</param>
+                                    <param id="2" name="Image point">0</param>
+                                </action>
+                                <action id="-9" name="Destroy" sid="8545162809973944" type="Kid" />
+                                <action id="-12" name="Subtract from" sid="4944009517807617" type="SANTA">
+                                    <param id="0" name="Instance variable">KidsLeft</param>
+                                    <param id="1" name="Value">1</param>
+                                </action>
+                                <action id="-9" name="Destroy" sid="7539117775611349" type="RoboSantaMissiles" />
+                            </actions>
+                        </event-block>
+                        <event-block sid="3905474696996461">
+                            <conditions>
+                                <condition id="0" name="On collision with another object" sid="2521527772709622" type="RoboSantaMissiles">
+                                    <param id="0" name="Object">SANTA</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Spawn another object" sid="6778847220962487" type="SANTA">
+                                    <param id="0" name="Object">Pop</param>
+                                    <param id="1" name="Layer">1</param>
+                                    <param id="2" name="Image point">0</param>
+                                </action>
+                                <action id="-9" name="Destroy" sid="5641770459755775" type="RoboSantaMissiles" />
+                            </actions>
+                        </event-block>
+                        <event-block any="1" sid="5155027786213696">
+                            <conditions>
+                                <condition id="0" name="On collision with another object" sid="8465845361383651" type="SANTA">
+                                    <param id="0" name="Object">Kid</param>
+                                </condition>
+                                <condition id="0" name="On collision with another object" sid="2650159859981374" type="SANTA">
+                                    <param id="0" name="Object">RoboSantaMissiles</param>
+                                </condition>
+                                <condition id="0" name="On collision with another object" sid="4425422908831589" type="SANTA">
+                                    <param id="0" name="Object">RoboSanta</param>
+                                </condition>
+                                <condition id="0" name="On collision with another object" sid="66080562580769" type="SANTA">
+                                    <param id="0" name="Object">Coal</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="2277383911897243">
+                                    <conditions>
+                                        <condition behavior="Flash" id="0" inverted="1" name="Is flashing" sid="7705011720943297" type="SANTA" />
+                                    </conditions>
+                                    <actions>
+                                        <action behavior="8Direction" id="9" name="Set vector X" sid="5232515670334336" type="SANTA">
+                                            <param id="0" name="Vector X">-200</param>
+                                        </action>
+                                        <action id="-3" name="Create object" sid="3882243011211544" type="System">
+                                            <param id="0" name="Object to create">hit</param>
+                                            <param id="1" name="Layer">4</param>
+                                            <param id="2" name="X">0</param>
+                                            <param id="3" name="Y">0</param>
+                                        </action>
+                                        <action id="-11" name="Add to" sid="3272785218690963" type="SANTA">
+                                            <param id="0" name="Instance variable">HitCount</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                    </actions>
+                                    <sub-events>
+                                        <event-block sid="2822476413994993">
+                                            <conditions>
+                                                <condition id="-7" name="Compare instance variable" sid="7242880555996466" type="SANTA">
+                                                    <param id="0" name="Instance variable">PowerUps</param>
+                                                    <param id="1" name="Comparison">4</param>
+                                                    <param id="2" name="Value">0</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-12" name="Subtract from" sid="6593419672731257" type="SANTA">
+                                                    <param id="0" name="Instance variable">PowerUps</param>
+                                                    <param id="1" name="Value">1</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="7094188371972848">
+                            <conditions>
+                                <condition id="0" name="On collision with another object" sid="5134189144429582" type="SANTA">
+                                    <param id="0" name="Object">PowerUp</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Destroy" sid="4316154880531011" type="PowerUp" />
+                                <action id="0" name="Set text" sid="2219166672890066" type="PickUptext">
+                                    <param id="0" name="Text">Powerup.Name</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="9732667964773549" type="ItemPickUp">
+                                    <param id="0" name="Instance variable">TargetX</param>
+                                    <param id="1" name="Value">0</param>
+                                </action>
+                                <action id="-16" name="Wait" sid="7488588190188199" type="System">
+                                    <param id="0" name="Seconds">2</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="771033840119265" type="ItemPickUp">
+                                    <param id="0" name="Instance variable">TargetX</param>
+                                    <param id="1" name="Value">-170</param>
+                                </action>
+                                <action id="-11" name="Add to" sid="4932581505919053" type="SANTA">
+                                    <param id="0" name="Instance variable">PowerUps</param>
+                                    <param id="1" name="Value">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="8660053175644024">
+                            <conditions>
+                                <condition id="0" name="On function" sid="4446473578506074" type="Function">
+                                    <param id="0" name="Name">&quot;ToggleUpdate&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="5499360857029907">
+                                    <conditions />
+                                    <actions />
+                                </event-block>
+                                <event-block sid="3160764611555143">
+                                    <conditions />
+                                    <actions />
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-group>
+            </sub-events>
+        </event-block>
+        <event-block sid="8661458642274458">
+            <conditions>
+                <condition id="-7" name="Compare instance variable" sid="1285868382143068" type="SANTA">
+                    <param id="0" name="Instance variable">KidsLeft</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Value">0</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-3" name="Create object" sid="9052743492265046" type="System">
+                    <param id="0" name="Object to create">EndGameText</param>
+                    <param id="1" name="Layer">4</param>
+                    <param id="2" name="X">320</param>
+                    <param id="3" name="Y">240</param>
+                </action>
+                <action id="5" name="Set frame" sid="7328044608032946" type="EndGameText">
+                    <param id="0" name="Frame number">0</param>
+                </action>
+                <action behavior="8Direction" id="2" name="Set ignoring input" sid="8855402066646031" type="SANTA">
+                    <param id="0" name="Input">1</param>
+                </action>
+                <action id="-13" name="Set boolean" sid="6759524817506267" type="SANTA">
+                    <param id="0" name="Instance variable">NextLevel</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="118830406921447">
+            <conditions>
+                <condition id="-7" name="Compare instance variable" sid="9638058766262012" type="SANTA">
+                    <param id="0" name="Instance variable">HitCount</param>
+                    <param id="1" name="Comparison">4</param>
+                    <param id="2" name="Value">5</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action behavior="8Direction" id="2" name="Set ignoring input" sid="3676249182842467" type="SANTA">
+                    <param id="0" name="Input">1</param>
+                </action>
+                <action id="-3" name="Create object" sid="1672815751840911" type="System">
+                    <param id="0" name="Object to create">EndGameText</param>
+                    <param id="1" name="Layer">4</param>
+                    <param id="2" name="X">320</param>
+                    <param id="3" name="Y">240</param>
+                </action>
+                <action id="5" name="Set frame" sid="2023894910196994" type="EndGameText">
+                    <param id="0" name="Frame number">1</param>
+                </action>
+                <action id="-13" name="Set boolean" sid="9013263607860886" type="SANTA">
+                    <param id="0" name="Instance variable">NextLevel</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action behavior="Bullet" id="0" name="Set speed" sid="7027269630922734" type="Kid">
+                    <param id="0" name="Speed">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="763809826989928">
+            <conditions>
+                <condition behavior="Fade" id="0" name="On fade out finished" sid="9200735842673211" type="EndGameText" />
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="8385987677881451">
+                    <conditions>
+                        <condition id="3" name="Compare frame" sid="838434806644121" type="EndGameText">
+                            <param id="0" name="Comparison">0</param>
+                            <param id="1" name="Number">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-13" name="Set time scale" sid="2739935193731138" type="System">
+                            <param id="0" name="Time scale">1</param>
+                        </action>
+                        <action id="-10" name="Add to" sid="3855540233219863" type="System">
+                            <param id="0" name="Variable">CurrentLevel</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-2" name="Go to layout" sid="4904788671538274" type="System">
+                            <param id="0" name="Layout">Game</param>
+                        </action>
+                        <action id="6" name="Stop" sid="4669303655613702" type="Audio">
+                            <param id="0" name="Tag">&quot;BGMusic&quot;</param>
+                        </action>
+                        <action id="-10" name="Add to" sid="6297820617417076" type="System">
+                            <param id="0" name="Variable">HighScore</param>
+                            <param id="1" name="Value">Santa.TotalHappy</param>
+                        </action>
+                        <action id="0" name="Set local value" sid="5622594951829874" type="WebStorage">
+                            <param id="0" name="Key">&quot;HighScore&quot;</param>
+                            <param id="1" name="Value">HighScore</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="2258873549873481">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="2985591039822456" type="System" />
+                        <condition id="3" name="Compare frame" sid="8773801686793116" type="EndGameText">
+                            <param id="0" name="Comparison">0</param>
+                            <param id="1" name="Number">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-13" name="Set time scale" sid="6263148098898917" type="System">
+                            <param id="0" name="Time scale">1</param>
+                        </action>
+                        <action id="-2" name="Go to layout" sid="7813548009107984" type="System">
+                            <param id="0" name="Layout">StartScreen</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="4786157846692263" type="System">
+                            <param id="0" name="Variable">CurrentLevel</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="6" name="Stop" sid="236132830472164" type="Audio">
+                            <param id="0" name="Tag">&quot;BGMusic&quot;</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="1776494133465601" type="System">
+                            <param id="0" name="Variable">HighScore</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="4853474734678601">
+            <conditions>
+                <condition id="0" name="On key pressed" sid="7179509215744361" type="Keyboard">
+                    <param id="0" name="Key">81 (Q)</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="7060021824114075" type="System">
+                    <param id="0" name="Variable">CurrentLevel</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="-2" name="Go to layout" sid="9819684529791978" type="System">
+                    <param id="0" name="Layout">StartScreen</param>
+                </action>
+                <action id="6" name="Stop" sid="586809978837638" type="Audio">
+                    <param id="0" name="Tag">&quot;BGMusic&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+    </events>
+</c2eventsheet>
